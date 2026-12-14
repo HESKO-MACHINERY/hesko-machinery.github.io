@@ -104,6 +104,7 @@ const en = {
     title: 'Start your next shipment with HESKO',
     text: 'Send us the product, quantity and destination. We will come back with an offer.',
     primary: 'Request a quote', whatsapp: 'Write on WhatsApp', secondary: 'Our services',
+    globe: 'Istanbul',
   },
   foot: {
     services: 'Services', products: 'Products', company: 'Company',
@@ -248,6 +249,7 @@ const tr = {
     title: 'Bir sonraki sevkiyatınıza HESKO ile başlayın',
     text: 'Ürünü, miktarı ve varış noktasını gönderin; size teklifle dönelim.',
     primary: 'Teklif isteyin', whatsapp: 'WhatsApp’tan yazın', secondary: 'Hizmetlerimiz',
+    globe: 'İstanbul',
   },
   foot: {
     services: 'Hizmetler', products: 'Ürünler', company: 'Şirket',
@@ -392,6 +394,7 @@ const ru = {
     title: 'Начните следующую поставку с HESKO',
     text: 'Пришлите товар, количество и пункт назначения, и мы ответим с предложением.',
     primary: 'Запросить предложение', whatsapp: 'Написать в WhatsApp', secondary: 'Наши услуги',
+    globe: 'Стамбул',
   },
   foot: {
     services: 'Услуги', products: 'Продукция', company: 'Компания',

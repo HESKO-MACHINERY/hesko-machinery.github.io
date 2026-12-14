@@ -1,7 +1,8 @@
 import { HREF } from '../../routes.js'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLang } from '../../i18n.jsx'
 import { LINKS } from '../../company.js'
+import Globe from './Globe.jsx'
 
 /* Scroll-driven letter reveal (from the original): a staggered highlight that settles back to blue. */
 function AnimatedHeading({ text }) {
@@ -50,36 +51,6 @@ function AnimatedHeading({ text }) {
   )
 }
 
-/* Dotted globe: points on a tilted sphere, orthographic projection, front hemisphere only. */
-function DotGlobe() {
-  const dots = useMemo(() => {
-    const out = [], R = 210, cx = 240, cy = 240, tilt = 0.38, spin = -0.8
-    for (let lat = -84; lat <= 84; lat += 6) {
-      const phi = (lat * Math.PI) / 180
-      const ring = Math.max(1, Math.round(60 * Math.cos(phi)))
-      for (let k = 0; k < ring; k++) {
-        const lam = (k / ring) * Math.PI * 2 + spin
-        let x = Math.cos(phi) * Math.sin(lam), y = Math.sin(phi), z = Math.cos(phi) * Math.cos(lam)
-        const y2 = y * Math.cos(tilt) - z * Math.sin(tilt), z2 = y * Math.sin(tilt) + z * Math.cos(tilt)
-        if (z2 < -0.05) continue
-        out.push({ x: cx + R * x, y: cy - R * y2, o: 0.15 + 0.85 * Math.max(0, z2), r: 1 + 1.1 * Math.max(0, z2) })
-      }
-    }
-    return out
-  }, [])
-  return (
-    <svg className="globe" viewBox="0 0 480 480" aria-hidden="true">
-      <defs>
-        <radialGradient id="globe-glow"><stop offset="0" stopColor="#7fc8ff" stopOpacity=".16" /><stop offset="1" stopColor="#7fc8ff" stopOpacity="0" /></radialGradient>
-      </defs>
-      <circle cx="240" cy="240" r="236" fill="url(#globe-glow)" />
-      {dots.map((d, i) => <circle key={i} cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.r.toFixed(2)} fill="#66a6d4" opacity={d.o.toFixed(2)} />)}
-      <circle className="ist" cx="195" cy="168" r="5" />
-      <circle className="ist-ring" cx="195" cy="168" r="5" />
-    </svg>
-  )
-}
-
 export default function App() {
   const { t } = useLang()
   return (
@@ -88,8 +59,7 @@ export default function App() {
         <div className="home-cta-wrapper">
           <div className="artwork">
             <div className="artwork-image">
-              <DotGlobe />
-              <div className="fade left" /><div className="fade right" />
+              <Globe label={t('cta.globe')} />
             </div>
           </div>
           <div className="content">
