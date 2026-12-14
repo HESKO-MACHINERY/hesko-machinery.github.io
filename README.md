@@ -8,7 +8,7 @@ Preview: https://hesko-machinery.github.io/
 
 | Path | What it is |
 |---|---|
-| `hesko-react/` | The site: React + Vite, five pages (home, services, products, process, contact) |
+| `hesko-react/` | The site: React + Vite, five pages (home, services, products, process, contact) in English, and the same five in Turkish under `tr/` |
 | `brand/` | Logo files with a transparent background (SVG and PNG, black and white) |
 | `Hesko Machinery Logo.png` | Original logo file |
 
@@ -18,13 +18,17 @@ Trade registry number, MERSİS, tax office and number, phone and email are not f
 
 The request forms send through email if one is set, otherwise through WhatsApp (needs the phone number).
 
+## Languages and search engines
+
+Each language has its own addresses, so search engines index both: `services.html` is English, `tr/services.html` is Turkish. The HTML pages, `sitemap.xml` and `robots.txt` are written by `hesko-react/scripts/pages.mjs`, which also holds each page's title and description. Edit them there, not in the HTML files. If the site moves to its own domain, change `SITE` in that script.
+
 ## Run the React site
 
 ```bash
 cd hesko-react
 npm install
 npm run dev       # development server
-npm run build     # production build in hesko-react/dist
+npm run build     # writes the pages, then the production build in hesko-react/dist
 ```
 
 ## Publishing

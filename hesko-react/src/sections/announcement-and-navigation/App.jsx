@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import ParticleField from './ParticleField.jsx'
-import { useLang, LANGS } from '../../i18n.jsx'
+import { useLang, LANGS, pageIn } from '../../i18n.jsx'
 import { Icon, HeskoLogo } from '../../icons.jsx'
 import { HREF, PAGE } from '../../routes.js'
 
@@ -120,7 +120,9 @@ export default function Header() {
         </nav>
         <div className="lang" role="group" aria-label="Language">
           {LANGS.map((l) => (
-            <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>
+            // Links, so search engines find both languages; the click itself goes through setLang.
+            <a key={l} href={l === lang ? undefined : pageIn(l)} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined}
+              onClick={(e) => { e.preventDefault(); if (l !== lang) setLang(l) }}>{l.toUpperCase()}</a>
           ))}
         </div>
         <div className="nav-actions" onMouseEnter={() => setMenu(null)}>

@@ -25,9 +25,9 @@
   .chevron { font-size: 10px; line-height: 1 }
 
   .lang { display: flex; margin-left: auto; border: 1px solid #28303c; border-radius: 6px; overflow: hidden }
-  .lang button { border: 0; background: transparent; font: 400 12px/1 var(--mono); letter-spacing: .06em; color: #8b96a8; padding: 10px 10px; transition: color .2s, background .2s }
-  .lang button:hover { color: #cce9ff }
-  .lang button[aria-pressed="true"] { color: #030710; background: #e5f5ff }
+  .lang a { display: block; border: 0; background: transparent; font: 400 12px/1 var(--mono); letter-spacing: .06em; color: #8b96a8; padding: 10px 10px; text-decoration: none; cursor: pointer; transition: color .2s, background .2s }
+  .lang a:hover { color: #cce9ff }
+  .lang a[aria-current="true"] { color: #030710; background: #e5f5ff; cursor: default }
 
   .nav-actions { display: flex; gap: 16px; border-left: 1px solid #466174; padding-left: 12px }
   .button { font-family: var(--mono); font-size: 14px; letter-spacing: 0; border: 1px solid #345268; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; transition: box-shadow .3s, background .3s, color .3s; white-space: nowrap }
@@ -119,6 +119,6 @@
     .page-copy p { font-size: 21px; max-width: 370px; margin: 16px auto 0 }
     .page-buttons { margin-top: 28px }
   }
-  @media (max-width: 420px) { .hero-buttons { flex-direction: column; width: 100% } .lang button { padding: 10px 7px } }
+  @media (max-width: 420px) { .hero-buttons { flex-direction: column; width: 100% } .lang a { padding: 10px 7px } }
   @media (prefers-reduced-motion: reduce) { .logo-row { animation: none !important } .mega-menu { animation: none } }
 }
