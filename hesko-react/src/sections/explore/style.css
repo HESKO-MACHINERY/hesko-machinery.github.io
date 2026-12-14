@@ -18,7 +18,7 @@
   .card-title { font: 300 34px/1.1 var(--sans); letter-spacing: -.9px; color: #f2faff }
   .card-desc { max-width: 460px; font: 300 18px/1.45 var(--sans); color: #ffffff99 }
   .chips { display: flex; flex-wrap: wrap; gap: 8px }
-  .chip { padding: 6px 10px; border: 1px solid #1b273a; border-radius: 999px; font: 400 12px/1 var(--mono); letter-spacing: .2px; color: #9fb4c8; white-space: nowrap }
+  .chip { padding: 8px 12px; border: 1px solid #1b273a; border-radius: 999px; font: 400 12px/1 var(--mono); letter-spacing: .2px; color: #9fb4c8; white-space: nowrap }
   .chip.more { color: #7fc8ff; border-color: #24405a }
   .card-cta { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font: 400 14px/1 var(--mono); color: #7fc8ff }
   .card-cta svg { transition: transform .3s }
