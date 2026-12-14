@@ -140,6 +140,7 @@ const en = {
   },
   contact: {
     details: 'Company details', legal: 'Legal name', address: 'Address', phone: 'Phone', email: 'Email',
+    reachTitle: 'How to reach HESKO', nextTitle: 'What happens after your request',
     formTitle: 'Request a quote', formText: 'Tell us what you need. Product, quantity and destination are enough to start.',
     optional: 'optional',
     f: { name: 'Name', company: 'Company', email: 'Email', phone: 'Phone', product: 'Product', quantity: 'Quantity', destination: 'Destination', message: 'Details' },
@@ -287,6 +288,7 @@ const tr = {
   },
   contact: {
     details: 'Şirket bilgileri', legal: 'Ticari unvan', address: 'Adres', phone: 'Telefon', email: 'E-posta',
+    reachTitle: 'HESKO’ya nasıl ulaşılır', nextTitle: 'Talebinizden sonra neler olur',
     formTitle: 'Teklif isteyin', formText: 'Neye ihtiyacınız olduğunu yazın. Başlamak için ürün, miktar ve varış noktası yeterli.',
     optional: 'isteğe bağlı',
     f: { name: 'Ad soyad', company: 'Şirket', email: 'E-posta', phone: 'Telefon', product: 'Ürün', quantity: 'Miktar', destination: 'Varış noktası', message: 'Ayrıntılar' },
@@ -304,7 +306,11 @@ const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k
 
 const LangContext = createContext(null)
 
+// Each language has its own pages (English at the root, Turkish in tr/), and the page says which one it is.
+const PAGE_LANG = typeof document !== 'undefined' ? document.getElementById('root')?.dataset.lang : ''
+
 function initialLang() {
+  if (LANGS.includes(PAGE_LANG)) return PAGE_LANG
   try {
     const saved = localStorage.getItem('hesko-lang')
     if (LANGS.includes(saved)) return saved
@@ -313,11 +319,18 @@ function initialLang() {
   return LANGS.includes(nav) ? nav : 'en'
 }
 
+/* The same page in the other language: tr/<file> from an English page, ../<file> from a Turkish one. */
+export function pageIn(l) {
+  const file = location.pathname.split('/').pop() + location.hash
+  return l === 'en' ? '../' + file : 'tr/' + file
+}
+
 export function LangProvider({ children }) {
   const [lang, setLangState] = useState(initialLang)
   const setLang = useCallback((l) => {
-    setLangState(l)
     try { localStorage.setItem('hesko-lang', l) } catch { /* storage blocked */ }
+    if (LANGS.includes(PAGE_LANG) && l !== PAGE_LANG) { location.assign(pageIn(l)); return }
+    setLangState(l)
   }, [])
   useEffect(() => { document.documentElement.lang = lang }, [lang])
   const value = useMemo(() => ({

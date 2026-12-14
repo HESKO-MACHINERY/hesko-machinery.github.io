@@ -6,7 +6,7 @@ import { Icon, HeskoMark } from '../../icons.jsx'
    and drawn in one SVG over the block. Wide screens read left to right; narrower ones become an
    indented tree. Used by the Products and Services pages.
 
-   groups: [{ name, icon, items: [{ label, icon, desc? }], kicker?, title?, text? }]
+   groups: [{ name, icon, items: [{ label, icon, desc?, href? }], kicker?, title?, text? }]
    A group with a title gets a text column; items with a desc are shown as wider rows. */
 
 function useLinks(ref, deps) {
@@ -49,6 +49,12 @@ function useLinks(ref, deps) {
   return links
 }
 
+// An item with an href gets its label as a link that covers the whole row.
+const external = (href) => /^https?:/.test(href)
+const linked = (item) => item.href
+  ? <a className="item-link" href={item.href} {...(external(item.href) ? { target: '_blank', rel: 'noreferrer' } : {})}>{item.label}</a>
+  : item.label
+
 export default function Tree({ groups, label, lang }) {
   const map = useRef(null)
   const [active, setActive] = useState(null)
@@ -79,11 +85,11 @@ export default function Tree({ groups, label, lang }) {
             <div className="node"><span className="node-icon"><Icon name={g.icon} size={18} /></span><span>{g.name}</span></div>
             <ul className="items" aria-label={g.title || g.name}>
               {g.items.map((item) => (
-                <li className="item" key={item.label}>
+                <li className={'item' + (item.href ? ' is-link' : '')} key={item.label}>
                   <span className="item-icon"><Icon name={item.icon} size={item.desc ? 18 : 15} /></span>
                   {item.desc
-                    ? <span className="item-copy"><b>{item.label}</b><span>{item.desc}</span></span>
-                    : <span>{item.label}</span>}
+                    ? <span className="item-copy"><b>{linked(item)}</b><span>{item.desc}</span></span>
+                    : <span>{linked(item)}</span>}
                 </li>
               ))}
             </ul>
