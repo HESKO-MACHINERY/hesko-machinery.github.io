@@ -1,6 +1,6 @@
 # HESKO Machinery website
 
-Website of HESKO MACHİNERY SANAYİ OTOMOTİV TİCARET A.Ş., an import, export and general trading company in Bakırköy, İstanbul. English, Turkish and Russian.
+Website of HESKO MACHİNERY SANAYİ OTOMOTİV TİCARET A.Ş., an import, export and general trading company in Bakırköy, İstanbul. English and Turkish.
 
 Preview: https://hesko-machinery.github.io/
 
