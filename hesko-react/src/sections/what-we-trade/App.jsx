@@ -1,6 +1,7 @@
 import { HREF } from '../../routes.js'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useLang } from '../../i18n.jsx'
-import { Icon } from '../../icons.jsx'
+import { Icon, HeskoMark } from '../../icons.jsx'
 
 const CARD_ICONS = ['machinery', 'automotive', 'goods']
 const LEAF_ICONS = [
@@ -8,41 +9,56 @@ const LEAF_ICONS = [
   ['parts', 'automotive', 'tools', 'road'],
   ['parts', 'construction', 'tools', 'docs'],
 ]
+// The first two groups are the core of the business, the third is supplied on request.
+const GROUP_TAGS = ['menu.core', 'menu.core', 'menu.onRequest']
 
 function Arrow() {
   return <svg className="link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11.9852 4L12 10.7704H10.9314V6.60741L10.9462 5.80741L4.74211 12L4 11.2444L10.2041 5.03704L9.47681 5.05185L5.21707 5.05185V4L11.9852 4Z" fill="currentColor" /></svg>
 }
 
-/* Light diagram in the style of the original framework cards: one root node feeding four leaves. */
-function TradeDiagram({ root, leaves, icon, leafIcons }) {
-  const ys = [52, 112, 172, 232]
-  return (
-    <svg className="diagram" viewBox="0 0 456 285" role="img" aria-label={`${root}: ${leaves.join(', ')}`}>
-      <defs>
-        <pattern id={'grid-' + icon} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#0069dc22" /></pattern>
-      </defs>
-      <rect width="456" height="285" rx="10" fill="#e3f2ff" />
-      <rect width="456" height="285" rx="10" fill={`url(#grid-${icon})`} />
-      <g className="root">
-        <rect x="22" y="110" width="172" height="64" rx="8" />
-        <g transform="translate(36 130)" className="root-icon"><Icon name={icon} size={24} /></g>
-        <text x="70" y="147">{root}</text>
-      </g>
-      {ys.map((y, i) => <path key={y} className="link" d={`M194 142 C 226 142, 226 ${y}, 252 ${y}`} />)}
-      {leaves.map((l, i) => (
-        <g className="leaf" key={l}>
-          <rect x="252" y={ys[i] - 19} width="184" height="38" rx="6" />
-          <g transform={`translate(264 ${ys[i] - 9})`} className="leaf-icon"><Icon name={leafIcons[i]} size={18} /></g>
-          <text x="290" y={ys[i] + 4}>{l}</text>
-        </g>
-      ))}
-    </svg>
-  )
+/* The nodes are plain HTML so text wraps and reflows; the dashed links between them are measured
+   and drawn in one SVG laid over the block. Wide screens read left to right (HESKO, group, items);
+   narrower ones turn into an indented tree. */
+function useLinks(ref, lang) {
+  const [links, setLinks] = useState({ w: 0, h: 0, d: [] })
+  useLayoutEffect(() => {
+    const el = ref.current
+    function measure() {
+      const box = el.getBoundingClientRect()
+      const rect = (n) => {
+        const r = n.getBoundingClientRect()
+        return { l: r.left - box.left, r: r.right - box.left, b: r.bottom - box.top, m: r.top + r.height / 2 - box.top }
+      }
+      const wide = matchMedia('(min-width: 1280px)').matches
+      const narrow = matchMedia('(max-width: 767px)').matches
+      const curve = (x1, y1, x2, y2) => { const mx = (x1 + x2) / 2; return `M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}` }
+      const elbow = (x1, y1, x2, y2) => { const r = Math.max(0, Math.min(12, x2 - x1, y2 - y1)); return `M${x1} ${y1}V${y2 - r}Q${x1} ${y2} ${x1 + r} ${y2}H${x2}` }
+      const root = rect(el.querySelector('.hub'))
+      const d = []
+      el.querySelectorAll('.group').forEach((group) => {
+        const node = rect(group.querySelector('.group-node'))
+        d.push(wide ? curve(root.r, root.m, node.l, node.m) : elbow(root.l + 28, root.b, node.l, node.m))
+        group.querySelectorAll('.item').forEach((item) => {
+          const leaf = rect(item)
+          d.push(narrow ? elbow(node.l + 28, node.b, leaf.l, leaf.m) : curve(node.r, node.m, leaf.l, leaf.m))
+        })
+      })
+      setLinks({ w: box.width, h: box.height, d })
+    }
+    measure()
+    const sizer = new ResizeObserver(measure)
+    sizer.observe(el)
+    document.fonts?.ready.then(measure)
+    return () => sizer.disconnect()
+  }, [ref, lang])
+  return links
 }
 
 export default function App() {
-  const { t } = useLang()
-  const cards = t('trade.cards')
+  const { t, lang } = useLang()
+  const groups = t('trade.cards')
+  const map = useRef(null)
+  const links = useLinks(map, lang)
   return (
     <section className="frameworks-section" aria-labelledby="trade-title">
       <div className="container">
@@ -50,20 +66,31 @@ export default function App() {
           <h2 id="trade-title">{t('trade.title')}</h2>
           <p>{t('trade.text')}</p>
         </header>
-        <div className="frameworks-grid">
-          {cards.map((c, i) => (
-            <a className="framework-card" href={HREF.quote} key={c.name}>
-              <TradeDiagram root={c.name} leaves={c.leaves} icon={CARD_ICONS[i]} leafIcons={LEAF_ICONS[i]} />
-              <div className="card-content">
-                <div>
-                  <div className="brand"><span className="brand-icon"><Icon name={CARD_ICONS[i]} size={22} /></span><span>{c.name}</span></div>
-                  <h3>{c.title}</h3>
-                  <p>{c.desc}</p>
-                </div>
-                <div className="explore"><span>{t('trade.explore')}</span><Arrow /></div>
-              </div>
-            </a>
-          ))}
+        <div className="catalogue">
+          <div className="map" ref={map}>
+            <svg className="links" width={links.w} height={links.h} aria-hidden="true">
+              {links.d.map((d, i) => <path key={i} d={d} />)}
+            </svg>
+            <div className="hub"><HeskoMark size={26} /><span>HESKO</span></div>
+            <ul className="groups">
+              {groups.map((g, i) => (
+                <li className="group" key={g.name}>
+                  <div className="group-node"><Icon name={CARD_ICONS[i]} size={22} /><span>{g.name}</span></div>
+                  <ul className="items" aria-label={g.title}>
+                    {g.leaves.map((leaf, k) => (
+                      <li className="item" key={leaf}><Icon name={LEAF_ICONS[i][k]} size={16} /><span>{leaf}</span></li>
+                    ))}
+                  </ul>
+                  <div className="group-copy">
+                    <p className="tag">{t(GROUP_TAGS[i])}</p>
+                    <h3>{g.title}</h3>
+                    <p>{g.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a className="quote" href={HREF.quote}><span>{t('trade.explore')}</span><Arrow /></a>
         </div>
       </div>
     </section>
