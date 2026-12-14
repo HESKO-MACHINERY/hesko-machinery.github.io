@@ -1,0 +1,148 @@
+@keyframes tree-ring { from { transform: scale(1); opacity: .55 } to { transform: scale(1.45); opacity: 0 } }
+
+/* Shared by the Products and Services pages: HESKO, its groups, and what each group holds. */
+@scope (.tree) {
+  :scope { --ink: #030710; --blue: #0069dc; --sans: Onest, Tahoma, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 88px;
+    padding: 72px 64px; border: 1px solid #0069dc14; border-radius: 24px; background: #fff;
+    box-shadow: 0 1px 2px #0307100a, 0 40px 80px -48px #0069dc59;
+    font-family: var(--sans); font-weight: 300; color: var(--ink); -webkit-font-smoothing: antialiased }
+  /* A faint dot field behind the diagram, fading out before the text. */
+  :scope::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(circle at 1px 1px, #0069dc24 1px, transparent 1.5px) 0 0 / 22px 22px;
+    -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent 72%); mask-image: linear-gradient(90deg, #000 30%, transparent 72%) }
+  * { box-sizing: border-box }
+
+  .links { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none }
+  .links path { fill: none; stroke: var(--blue); stroke-opacity: .3; stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.2s cubic-bezier(.65, 0, .35, 1) var(--delay, 0ms), stroke-opacity .3s, stroke-width .3s }
+  :scope.is-shown .links path { stroke-dashoffset: 0 }
+  .links circle { fill: #fff; stroke: var(--blue); stroke-opacity: .5; opacity: 0; transition: opacity .5s 1s, fill .3s, stroke-opacity .3s }
+  :scope.is-shown .links circle { opacity: 1 }
+  :scope.has-active .links path:not(.on) { stroke-opacity: .12 }
+  :scope.has-active .links circle:not(.on) { stroke-opacity: .2 }
+  .links path.on { stroke-opacity: .9; stroke-width: 1.4 }
+  .links circle.on { fill: var(--blue); stroke-opacity: 1 }
+
+  .hub { position: relative; display: grid; justify-items: center; gap: 14px }
+  .hub-mark { position: relative; display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; color: #7fc8ff;
+    background: radial-gradient(circle at 35% 30%, #16294a, #030710 72%);
+    box-shadow: 0 0 0 8px #fff, 0 0 0 9px #0069dc29, 0 24px 48px -16px #0069dc80 }
+  .hub-mark svg { width: 36px; height: 36px }
+  .hub-mark::after { content: ''; position: absolute; inset: -9px; border: 1px solid #0069dc4d; border-radius: 50%; animation: tree-ring 3.6s cubic-bezier(.22, 1, .36, 1) infinite }
+  .hub-name { font: 500 12px/1 var(--mono); letter-spacing: .28em; padding-left: .28em }
+
+  .groups, .items { margin: 0; padding: 0; list-style: none }
+  .groups { position: relative; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); gap: 48px 80px; align-items: center }
+  .group { grid-column: 1 / -1; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); grid-template-columns: subgrid; align-items: center; transition: opacity .35s }
+  :scope.has-active .group:not(.on) { opacity: .42 }
+
+  .node { display: inline-flex; align-items: center; gap: 12px; justify-self: start; padding: 6px 20px 6px 6px; border: 1px solid #0069dc2e; border-radius: 999px; background: #fff;
+    font: 400 15px/1 var(--sans); letter-spacing: -.1px; box-shadow: 0 8px 20px -12px #0069dc66; transition: border-color .3s, box-shadow .3s }
+  .node-icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #7fc8ff }
+  .group.on .node { border-color: #0069dc8c; box-shadow: 0 12px 28px -12px #0069dc99 }
+
+  .items { display: grid; gap: 8px; justify-items: start }
+  .item { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 10px; border: 1px solid #0069dc12; border-radius: 999px; background: #f3f8fe;
+    font: 400 12.5px/1.2 var(--mono); color: #030710d9; white-space: nowrap; transition: background .3s, border-color .3s, transform .3s }
+  .item-icon { display: grid; place-items: center; flex: none; color: var(--blue) }
+  .group.on .item { background: #fff; border-color: #0069dc40; transform: translateX(4px) }
+
+  .copy { max-width: 440px }
+  .kicker { display: flex; align-items: center; gap: 12px; margin: 0; font: 400 11.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--blue) }
+  .kicker span { color: #0307105c }
+  .kicker i { width: 28px; height: 1px; background: #0069dc59 }
+  .copy h3 { margin: 14px 0 0; font-weight: 300; font-size: 27px; line-height: 1.15; letter-spacing: -.75px }
+  .copy .text { margin: 10px 0 0; font-size: 15.5px; line-height: 1.5; color: #030710a6 }
+
+  /* Services: each item is a full row with its description. */
+  :scope.detailed .groups { grid-template-columns: max-content minmax(0, 1fr) }
+  :scope.detailed .group { grid-template-columns: max-content minmax(0, 1fr); grid-template-columns: subgrid }
+  :scope.detailed .items { gap: 10px; justify-items: stretch; max-width: 860px }
+  :scope.detailed .item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 18px; padding: 12px 22px 12px 12px; border-radius: 16px; background: #f6fafe;
+    font-family: var(--sans); white-space: normal }
+  :scope.detailed .item-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--ink); color: #7fc8ff }
+  :scope.detailed .group.on .item { transform: none }
+  .item-copy { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); align-items: baseline; gap: 4px 28px }
+  .item-copy b { font-weight: 400; font-size: 17px; letter-spacing: -.3px }
+  .item-copy span { font-size: 15px; line-height: 1.45; color: #0307109e }
+
+  /* Narrower: HESKO moves on top and the groups are indented below it. */
+  @media (max-width: 1279px) {
+    :scope { grid-template-columns: minmax(0, 1fr); row-gap: 44px; padding: 48px 40px }
+    :scope::before { -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%) }
+    .hub { display: flex; align-items: center; justify-self: start; gap: 16px }
+    .hub-mark { width: 56px; height: 56px; box-shadow: 0 0 0 5px #fff, 0 0 0 6px #0069dc29, 0 16px 32px -14px #0069dc80 }
+    .hub-mark svg { width: 24px; height: 24px }
+    .hub-mark::after { inset: -6px }
+    .groups { padding-left: 64px; column-gap: 64px }
+  }
+  /* Tablets: products keep items beside the group and put the text underneath;
+     services drop the items under the group. */
+  @media (max-width: 991px) {
+    :scope.with-copy .groups { grid-template-columns: max-content fit-content(280px); justify-content: start; row-gap: 56px }
+    :scope.with-copy .group { row-gap: 24px }
+    .copy { grid-column: 1 / -1; max-width: 640px }
+    :scope.detailed .groups { grid-template-columns: minmax(0, 1fr) }
+    :scope.detailed .group { row-gap: 16px }
+    :scope.detailed .items { padding-left: 56px }
+    .item-copy { grid-template-columns: minmax(0, 1fr) }
+  }
+  @media (max-width: 767px) {
+    :scope { padding: 28px 20px 32px; border-radius: 18px; row-gap: 32px }
+    .groups { padding-left: 48px; row-gap: 40px }
+    :scope.with-copy .groups { grid-template-columns: minmax(0, 1fr) }
+    .group { row-gap: 14px }
+    .items, :scope.detailed .items { padding-left: 44px }
+    .item { white-space: normal }
+    .copy h3 { font-size: 23px }
+    :scope.detailed .item { grid-template-columns: 34px minmax(0, 1fr); gap: 14px; padding: 10px 14px 10px 10px; border-radius: 14px }
+    :scope.detailed .item-icon { width: 34px; height: 34px; border-radius: 10px }
+    .item-copy b { font-size: 16px }
+    .item-copy span { font-size: 14px }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .links path { stroke-dasharray: none; transition: stroke-opacity .3s }
+    .links circle { opacity: 1; transition: none }
+    .hub-mark::after { animation: none }
+  }
+}
+
+/* A small illustration drawn in glowing dots, in the same style as the hero. */
+@scope (.dot-picture) {
+  :scope { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 18px;
+    background: radial-gradient(120% 90% at 50% 100%, #0b2a4d 0%, #061226 45%, #030710 80%) }
+  :scope::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 1px 1px, #7fc8ff1f 1px, transparent 1.4px) 0 0 / 18px 18px;
+    -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent) }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+}
+
+/* Picture cards under the diagram: product groups, what the work includes, freight modes. */
+@scope (.showcase) {
+  :scope { --ink: #030710; --blue: #0069dc; --sans: Onest, Tahoma, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+    margin-top: 140px; font-family: var(--sans); font-weight: 300; color: var(--ink) }
+  * { box-sizing: border-box }
+  .showcase-title { margin: 0; max-width: 720px; font-weight: 300; font-size: 44px; line-height: 1.1; letter-spacing: -1.3px }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 56px 0 0; padding: 0; list-style: none }
+  :scope.cols-4 .cards { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .card { display: flex; flex-direction: column; padding: 10px; border: 1px solid #0069dc14; border-radius: 24px; background: #fff;
+    box-shadow: 0 1px 2px #0307100a, 0 24px 48px -36px #0069dc66; transition: transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 1px 2px #0307100a, 0 32px 60px -32px #0069dc80 }
+  .card .dot-picture { border-radius: 16px }
+  .card-body { padding: 22px 14px 14px }
+  .card-kicker { margin: 0; font: 400 11.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--blue) }
+  .card h3 { margin: 12px 0 0; font-weight: 300; font-size: 23px; line-height: 1.2; letter-spacing: -.5px }
+  .card-text { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #030710a6 }
+  .card-list { display: grid; gap: 8px; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid #0069dc1a; list-style: none }
+  .card-list li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.45; color: #030710cc }
+  .card-list li::before { content: ''; position: absolute; left: 2px; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px #0069dc1f }
+  :scope.compact .card-body { padding: 16px 10px 8px }
+  :scope.compact h3 { margin: 0; font: 400 13px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase }
+
+  @media (max-width: 1279px) { :scope.cols-4 .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) } :scope.compact.cols-4 .cards { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+  @media (max-width: 991px) { :scope { margin-top: 100px } .showcase-title { font-size: 38px } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) } :scope.compact.cols-4 .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+  @media (max-width: 767px) { :scope { margin-top: 80px } .showcase-title { font-size: 32px; letter-spacing: -.9px } .cards, :scope.cols-4 .cards { grid-template-columns: minmax(0, 1fr); margin-top: 36px; gap: 16px }
+    :scope.compact.cols-4 .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px } .card h3 { font-size: 21px } }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none } .card:hover { transform: none } }
+}

@@ -82,7 +82,7 @@ function LogoRow({ labels, icons, active, onPick, show, hide }) {
   )
 }
 
-/* Site header: announcement bar, navigation with mega menus, language switch. Shared by every page. */
+/* Site header: navigation with mega menus and the language switch. Shared by every page. */
 export default function Header() {
   const { t, lang, setLang } = useLang()
   const header = useRef(null), timer = useRef(null)
@@ -103,9 +103,6 @@ export default function Header() {
 
   return (
     <header ref={header} onMouseLeave={close}>
-      <a className="announcement" href={HREF.quote}>
-        <span>{t('ann.text')}</span><b>|</b><span className="announcement-more">{t('ann.more')}</span>
-      </a>
       <div className="navbar">
         <a className="brand" href={HREF.home} aria-current={here('home')} onMouseEnter={() => setMenu(null)}>
           <HeskoLogo className="brand-logo" />

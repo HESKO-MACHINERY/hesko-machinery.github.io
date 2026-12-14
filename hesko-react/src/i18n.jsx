@@ -4,7 +4,6 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
    TRANSLATIONS: EN / TR / RU
    ════════════════════════════════════════════════════════════ */
 const en = {
-  ann: { text: 'Import · Export · General trading from Istanbul', more: 'Request a quote ↗' },
   nav: { services: 'Services', products: 'Products', process: 'Process', contact: 'Contact', quote: 'Get a quote', contactUs: 'Contact us', menu: 'Toggle navigation' },
   menu: {
     servicesTitle: 'Services', trade: 'Trade', operations: 'Operations',
@@ -87,12 +86,14 @@ const en = {
         leaves: ['spare parts', 'construction', 'tools & hardware', 'on request'] },
     ],
     explore: 'Request a quote',
+    groupsTitle: 'Product groups', sendTitle: 'What to send for a quote',
   },
   svc: {
     title: 'Services for the whole trade cycle',
     more: 'Discuss your request', moreMobile: 'Discuss your request',
     prev: 'Previous slide', next: 'Next slide',
     partner: 'One partner from the first inquiry to the final delivery',
+    includedTitle: 'What our work includes', freightTitle: 'Freight we coordinate',
     stats: [
       { n: '6', label: 'Product groups we supply' },
       { n: '4', label: 'Freight modes: sea, road, rail, air' },
@@ -148,7 +149,6 @@ const en = {
 }
 
 const tr = {
-  ann: { text: 'İstanbul’dan ithalat · ihracat · genel ticaret', more: 'Teklif isteyin ↗' },
   nav: { services: 'Hizmetler', products: 'Ürünler', process: 'Süreç', contact: 'İletişim', quote: 'Teklif alın', contactUs: 'Bize ulaşın', menu: 'Menüyü aç' },
   menu: {
     servicesTitle: 'Hizmetler', trade: 'Ticaret', operations: 'Operasyon',
@@ -231,12 +231,14 @@ const tr = {
         leaves: ['yedek parça', 'inşaat', 'el aletleri', 'talep üzerine'] },
     ],
     explore: 'Teklif isteyin',
+    groupsTitle: 'Ürün grupları', sendTitle: 'Teklif için neler gönderilmeli',
   },
   svc: {
     title: 'Ticaretin tüm döngüsü için hizmetler',
     more: 'Talebinizi konuşalım', moreMobile: 'Talebinizi konuşalım',
     prev: 'Önceki', next: 'Sonraki',
     partner: 'İlk talepten son teslimata kadar tek ortak',
+    includedTitle: 'Çalışmamız neleri kapsar', freightTitle: 'Koordine ettiğimiz taşımacılık',
     stats: [
       { n: '6', label: 'Tedarik ettiğimiz ürün grubu' },
       { n: '4', label: 'Taşıma türü: deniz, kara, demiryolu, hava' },
@@ -292,7 +294,6 @@ const tr = {
 }
 
 const ru = {
-  ann: { text: 'Импорт · Экспорт · Генеральная торговля из Стамбула', more: 'Запросить предложение ↗' },
   nav: { services: 'Услуги', products: 'Продукция', process: 'Этапы', contact: 'Контакты', quote: 'Запросить цену', contactUs: 'Связаться', menu: 'Открыть меню' },
   menu: {
     servicesTitle: 'Услуги', trade: 'Торговля', operations: 'Операции',
@@ -375,12 +376,14 @@ const ru = {
         leaves: ['комплектующие', 'стройматериалы', 'инструменты', 'по запросу'] },
     ],
     explore: 'Запросить цену',
+    groupsTitle: 'Товарные группы', sendTitle: 'Что прислать для расчёта',
   },
   svc: {
     title: 'Услуги на весь цикл сделки',
     more: 'Обсудить запрос', moreMobile: 'Обсудить запрос',
     prev: 'Назад', next: 'Вперёд',
     partner: 'Один партнёр от первого запроса до доставки',
+    includedTitle: 'Что входит в нашу работу', freightTitle: 'Какие перевозки мы организуем',
     stats: [
       { n: '6', label: 'Товарных групп в поставках' },
       { n: '4', label: 'Вида перевозки: море, авто, ж/д, авиа' },

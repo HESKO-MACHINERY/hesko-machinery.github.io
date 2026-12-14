@@ -10,11 +10,7 @@
   a { color: inherit; text-decoration: none }
   :focus-visible { outline: 2px solid #7fc8ff }
 
-  header { height: 120px; position: relative; z-index: 10; background: #030710 }
-  .announcement { height: 40px; background: #0069dc; color: #f2faff; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 14px; font-weight: 300; line-height: 20px; transition: background .2s }
-  .announcement b { font-weight: 200; color: #a5d7ff }
-  .announcement-more { font-family: var(--mono); font-size: 13px; letter-spacing: .2px }
-  .announcement:hover { background: #0879ed }
+  header { height: 80px; position: relative; z-index: 10; background: #030710 }
 
   .navbar { position: relative; display: flex; align-items: center; height: 68px; border: 1px solid #28303c; border-radius: 6px; margin: 10px 3% 0; padding: 9px 10px 9px 20px; gap: 16px }
   .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; color: #f2faff }
@@ -75,7 +71,7 @@
   .is-active .plus { color: #7fc8ff; font-size: 14px }
   .is-active .caption { color: #7fc8ffaa }
 
-  .mega-menu { position: absolute; top: 127px; left: 10%; width: 80%; display: grid; grid-template-columns: 2.067fr 1fr; gap: 80px; border: 1px solid #1b273a; border-radius: 8px; background: #030710; padding: 24px 48px 24px 24px; font-size: 14px; line-height: 20px; font-weight: 300; animation: announcement-and-navigation-menu-in .25s ease both }
+  .mega-menu { position: absolute; top: 87px; left: 10%; width: 80%; display: grid; grid-template-columns: 2.067fr 1fr; gap: 80px; border: 1px solid #1b273a; border-radius: 8px; background: #030710; padding: 24px 48px 24px 24px; font-size: 14px; line-height: 20px; font-weight: 300; animation: announcement-and-navigation-menu-in .25s ease both }
   .menu-title { height: 32px; border-bottom: 2px solid #1a2333; display: block; color: #cce9ff; font-weight: 500; margin-bottom: 16px }
   .menu-title span { padding-left: 20px }
   .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px }
@@ -98,7 +94,7 @@
     nav { display: none }
     .navbar nav.mobile-open { display: flex; position: absolute; top: 77px; left: 0; width: 100%; height: auto; background: #030710; padding: 12px 24px; align-items: stretch; flex-direction: column; border: 1px solid #28303c; border-radius: 6px }
     .navbar nav.mobile-open button, .navbar nav.mobile-open > a { height: 52px; padding: 0 }
-    .mega-menu { top: 350px; max-height: 65vh; overflow: auto; font-size: 13px; grid-template-columns: 1fr; gap: 24px }
+    .mega-menu { top: 310px; max-height: 65vh; overflow: auto; font-size: 13px; grid-template-columns: 1fr; gap: 24px }
     h1 { font-size: 52px } .hero-copy p { font-size: 25px }
     .customer-logos { overflow: hidden }
     .logo-row { gap: 48px; justify-content: flex-start; width: max-content; animation: announcement-and-navigation-marquee 30s linear infinite }
@@ -106,8 +102,6 @@
     .product-link { gap: 10px } .product-link small, .resource-link small { font-size: 12px }
   }
   @media (max-width: 767px) {
-    .announcement { font-size: 11px; gap: 8px; padding: 0 12px; text-align: center }
-    .announcement-more { font-size: 11px } .announcement b { display: none }
     .navbar { padding-left: 14px }
     .nav-actions { display: none }
     .brand-logo { height: 34px }
