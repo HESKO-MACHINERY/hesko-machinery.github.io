@@ -91,7 +91,6 @@ const en = {
   svc: {
     title: 'Services for the whole trade cycle',
     more: 'Discuss your request', moreMobile: 'Discuss your request',
-    read: 'Ask about this',
     prev: 'Previous slide', next: 'Next slide',
     partner: 'One partner from the first inquiry to the final delivery',
     stats: [
@@ -236,7 +235,6 @@ const tr = {
   svc: {
     title: 'Ticaretin tüm döngüsü için hizmetler',
     more: 'Talebinizi konuşalım', moreMobile: 'Talebinizi konuşalım',
-    read: 'Bu konuda sorun',
     prev: 'Önceki', next: 'Sonraki',
     partner: 'İlk talepten son teslimata kadar tek ortak',
     stats: [
@@ -381,7 +379,6 @@ const ru = {
   svc: {
     title: 'Услуги на весь цикл сделки',
     more: 'Обсудить запрос', moreMobile: 'Обсудить запрос',
-    read: 'Спросить об этом',
     prev: 'Назад', next: 'Вперёд',
     partner: 'Один партнёр от первого запроса до доставки',
     stats: [

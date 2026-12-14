@@ -22,10 +22,9 @@
   .story-inner { display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; padding: 48px; gap: 56px; background: #f2faff; border-radius: 16px; transition: background .3s }
   .story:hover .story-inner { background: #fff }
   .story-icon { width: 80px; height: 80px; border-radius: 14px; background: #030710; color: #7fc8ff; display: grid; place-items: center; user-select: none }
-  .story-copy { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; flex: 1; width: 100% }
+  .story-copy { width: 100% }
   .story h3 { font-family: var(--sans); font-size: 28px; line-height: 1.1; letter-spacing: -.8px }
   .story p { font-family: var(--sans); font-size: 20px; line-height: 1.25; letter-spacing: -.3px; color: #03071099; margin-top: 12px }
-  .read-link { display: flex; align-items: center; gap: 24px; margin-top: 40px; font-size: 14px; line-height: 14px }
 
   .carousel-controls { display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-top: 48px; height: 40px }
   .dots { display: flex; align-items: center; gap: 12px }

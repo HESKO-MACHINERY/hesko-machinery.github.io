@@ -4,7 +4,7 @@ import Swiper from 'swiper'
 import { Navigation, Pagination, A11y } from 'swiper/modules'
 import 'swiper/css'
 import { useLang } from '../../i18n.jsx'
-import { Icon, DiagonalArrow } from '../../icons.jsx'
+import { Icon } from '../../icons.jsx'
 
 const SERVICE_ICONS = ['import', 'export', 'sourcing', 'logistics', 'docs', 'quality']
 
@@ -53,11 +53,8 @@ export default function App() {
                     <div className="story-inner">
                       <span className="story-icon"><Icon name={SERVICE_ICONS[i]} size={34} /></span>
                       <div className="story-copy">
-                        <div>
-                          <h3>{s.name}</h3>
-                          <p>{s.desc}</p>
-                        </div>
-                        <div className="read-link">{t('svc.read')}<DiagonalArrow /></div>
+                        <h3>{s.name}</h3>
+                        <p>{s.desc}</p>
                       </div>
                     </div>
                   </a>
