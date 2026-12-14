@@ -1,0 +1,70 @@
+@scope (.footer-root) {
+  :scope { --sans: Onest, Tahoma, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+    display: block; background: #030710; color: #cce9ff; font-family: var(--mono); font-size: 16px; line-height: 24px; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box }
+  a { color: inherit; text-decoration: none; transition: .3s }
+  button, input, textarea { font: inherit }
+  button, a { -webkit-tap-highlight-color: transparent }
+  a:focus-visible, button:focus-visible { outline: 1px solid #7fc8ff; outline-offset: 4px }
+
+  .footer { background: #030710 }
+  .container { margin: auto; width: 94%; max-width: 1440px; padding: 80px 0 48px }
+  .columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px }
+  .divider { height: 2px; background: #161f34; margin-bottom: 40px }
+  h2 { font: 300 24px/26.4px var(--sans); letter-spacing: -.72px; color: #7fc8ff; margin: 0 }
+  .links { display: flex; flex-direction: column; gap: 4px; margin-top: 24px }
+  .links a { font-size: 14px; line-height: 20px; color: #fff; opacity: .4 }
+  .links a:hover { opacity: 1 }
+
+  .company { margin-top: 24px; font-size: 14px; line-height: 20px; color: #ffffff99 }
+  .company .legal { margin: 0 0 12px; color: #fff; opacity: .8; font-size: 13px; line-height: 19px }
+  .company address { font-style: normal }
+  .map-link { display: inline-block; margin-top: 8px; color: #7fc8ff; opacity: .7 }
+  .map-link:hover { opacity: 1 }
+  .company dl { margin: 16px 0 0 }
+  .company dl div { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 4px }
+  .company dt { opacity: .6 }
+  .company dd { margin: 0; color: #fff; letter-spacing: .04em }
+  .contact-line { display: block; margin-top: 8px; color: #fff }
+  .contact-line:hover { color: #7fc8ff }
+
+  form { margin-top: 24px; position: relative }
+  input, textarea { display: block; width: 100%; background: #030710; border: 1px solid #e0effe29; border-radius: 6px; padding: 12px 18px; color: #cce9ff; font-size: 14px; line-height: 20px; outline: none; transition: .3s }
+  input { height: 44px }
+  textarea { margin-top: 8px; resize: vertical; min-height: 88px }
+  input::placeholder, textarea::placeholder { color: #cce9ff; opacity: .7 }
+  input:focus, textarea:focus { border-color: #7fc8ff80 }
+  form > button { display: block; margin: 16px 0 0 auto; padding: 12px 24px; height: 48px; background: #e5f4ff; border: 0; border-radius: 6px; color: #030710; font-size: 14px; line-height: 14px; cursor: pointer; transition: .3s }
+  form > button:hover { box-shadow: 0 0 20px 4px #7fc8ff66 }
+  .form-message { margin-top: 12px; padding: 12px; background: #161f34; border-radius: 6px; font-size: 12px; line-height: 18px }
+  .form-message.is-error { background: #3a1820; color: #ffd0d6 }
+
+  .socials { display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px }
+  .socials a { width: 28px; height: 28px; padding: 4px; color: #7fc8ff; opacity: .5; display: flex; align-items: center; justify-content: center }
+  .socials a:hover { opacity: 1 }
+  .socials svg { width: 100%; height: 100% }
+
+  .brand { display: flex; align-items: center; gap: 24px; height: 265px; margin-top: 24px }
+  .brand-mark { width: 258px; height: auto; flex: 0 0 auto; display: block; overflow: visible }
+  .mark-fill { fill: #e5f5ff; opacity: 0; transition: opacity .5s ease }
+  .mark-line { fill: none; stroke: #9ed2fa; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; transition: stroke-dashoffset .9s cubic-bezier(.65, 0, .35, 1) }
+  .brand-mark.is-shown .mark-line { stroke-dashoffset: 0; transition-duration: 1.6s }
+  .brand-mark.is-shown .mark-fill { opacity: 1; transition: opacity .9s ease 1.2s }
+  .wordmark { position: relative; width: 100%; min-width: 0 }
+  .wordmark svg { display: block; width: 100%; height: auto; overflow: visible }
+  .wordmark .base { fill: #070d19; stroke: #1b2740; stroke-width: 2 }
+  .wordmark .strokes { position: absolute; left: 0; top: 0; pointer-events: none }
+  .wordmark .outline { fill: none; stroke: #9ed2fa; stroke-width: 3 }
+
+  .bottom { display: flex; justify-content: space-between; align-items: center; gap: 32px; font-size: 14px; line-height: 20px }
+  .system { display: flex; align-items: center; gap: 12px; color: #7fc8ff66 }
+  .system:hover { color: #7fc8ff }
+  .status-dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: #7fc8ff; flex: none }
+  .policies { display: flex; gap: 40px; align-items: center; color: #7fc8ff66 }
+  .policies a { color: #7fc8ff; opacity: .4 }
+  .policies a:hover { opacity: 1 }
+
+  @media (max-width: 991px) { .columns { grid-template-columns: repeat(2, minmax(0, 1fr)) } .brand-mark { width: 20% } .brand { height: auto; min-height: 160px } .container { padding-top: 48px } .bottom, .policies { flex-wrap: wrap; gap: 16px 32px } }
+  @media (max-width: 550px) { .columns { grid-template-columns: 1fr; gap: 32px } .divider { margin-bottom: 24px } .brand { margin-top: 24px; min-height: 100px; gap: 12px } .bottom { gap: 16px } .container { width: 90%; padding-bottom: 32px } }
+  @media (prefers-reduced-motion: reduce) { .mark-line, .mark-fill, .brand-mark.is-shown .mark-line, .brand-mark.is-shown .mark-fill { transition: none } }
+}

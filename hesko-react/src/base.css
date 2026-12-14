@@ -1,0 +1,19 @@
+/* Page-level settings only. Every section's own CSS is scoped to its wrapper with @scope. */
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #030710; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Each section wrapper gets its own stacking context, so negative z-index layers stay above its background. */
+.announcement-and-navigation-root,
+.explore-root,
+.contact-root,
+.deal-lifecycle-root,
+.what-we-trade-root,
+.services-root,
+.get-started-root,
+.footer-root { isolation: isolate; }
+
+.deal-lifecycle-root, .what-we-trade-root, .services-root, .footer-root { scroll-margin-top: 0; }
+
+/* The header's mega menus open over the page below, so the header sits above the other wrappers. */
+.site-header { position: relative; z-index: 20; }
