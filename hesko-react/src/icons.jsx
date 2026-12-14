@@ -20,6 +20,8 @@ const P = {
   logistics: <><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="6" r="2"/><path d="M7.5 18h7a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7h7"/></>,
   docs: <><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/></>,
   pin: <><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></>,
+  inquiry: <><path d="M4 5.5h16v10.5h-9l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></>,
+  payment: <><rect x="3" y="6" width="18" height="12.5" rx="2"/><path d="M3 10h18M6.5 14.5h4"/></>,
 }
 
 export function Icon({ name, size = 24, className }) {

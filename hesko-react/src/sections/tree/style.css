@@ -137,6 +137,13 @@
   .card-list { display: grid; gap: 8px; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid #0069dc1a; list-style: none }
   .card-list li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.45; color: #030710cc }
   .card-list li::before { content: ''; position: absolute; left: 2px; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px #0069dc1f }
+  .card-list.numbered li { display: grid; grid-template-columns: 30px minmax(0, 1fr); padding-left: 0 }
+  .card-list.numbered li::before { content: none }
+  .card-num { font: 400 11.5px/1.9 var(--mono); letter-spacing: .1em; color: var(--blue) }
+  .card-body { display: flex; flex-direction: column; flex: 1 }
+  /* The result sits at the foot of the card, so results line up across a row. */
+  .card-result { display: flex; align-items: center; gap: 10px; margin: auto 0 0; padding-top: 22px; font: 400 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blue) }
+  .card-result svg { flex: none }
   :scope.compact .card-body { padding: 16px 10px 8px }
   :scope.compact h3 { margin: 0; font: 400 13px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase }
 

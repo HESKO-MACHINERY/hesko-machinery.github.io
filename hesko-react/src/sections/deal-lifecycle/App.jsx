@@ -3,6 +3,7 @@ import { useLang } from '../../i18n.jsx'
 import { HeskoMark, DiagonalArrow } from '../../icons.jsx'
 import { HREF } from '../../routes.js'
 import StageVisual from './visuals.jsx'
+import { phaseOf } from './phases.js'
 
 /* Chips per stage: [i18n key, anchor] */
 const STAGE_LINKS = [
@@ -19,6 +20,7 @@ const STAGE_LINKS = [
 ]
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
+const TICKS = 4 // scale divisions between two stages on the dial
 const Chevron = ({ up }) => (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style={{ transform: up ? 'rotate(180deg)' : undefined }}>
     <path d="M3 5.25 7 9.25l4-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -28,6 +30,7 @@ const Chevron = ({ up }) => (
 export default function App() {
   const { t } = useLang()
   const stages = t('life.stages')
+  const phases = t('life.phases')
   const visualLabels = t('life.visual')
   const count = stages.length
   // Angle between stages: 44° like the original for few stages, tighter when there are more, so more pills fit on the
@@ -141,6 +144,11 @@ export default function App() {
   const state = (i) => (i === active ? 'is-active' : i < active ? 'is-above' : 'is-below')
   const [first, second] = t('life.title').split('<br/>')
   const num = (n) => String(n).padStart(2, '0')
+  // Dial scale, drawn in the wheel's own frame (stage i sits at i * step degrees, clockwise from the right).
+  const ticks = Array.from({ length: (count - 1) * TICKS + 1 }, (_, k) => {
+    const a = (k * step) / TICKS * Math.PI / 180, major = k % TICKS === 0, r1 = major ? 44.6 : 46.4
+    return { k, major, x1: r1 * Math.cos(a), y1: r1 * Math.sin(a), x2: 48 * Math.cos(a), y2: 48 * Math.sin(a) }
+  })
 
   return (
     <section ref={section} className="lifecycle" style={{ '--count': count }} aria-label={first + second}>
@@ -155,29 +163,41 @@ export default function App() {
             aria-valuemin={1} aria-valuemax={count} aria-valuenow={active + 1} aria-valuetext={stages[active].name}
             onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
             onKeyDown={onKeyDown} onDragStart={(e) => e.preventDefault()}>
-            <div key={active} className="connector" />
             <div ref={wheel} className="wheel" style={{ '--rot': `${-pos * step}deg` }}>
+              <svg className="dial" viewBox="-50 -50 100 100" aria-hidden="true">
+                <circle className="dial-inner" r="40" />
+                {ticks.map(({ k, major, x1, y1, x2, y2 }) => <line key={k} className={major ? 'major' : undefined} x1={x1} y1={y1} x2={x2} y2={y2} />)}
+                {/* Travelled part of the track: from the first stage to the marker. It turns with the wheel and
+                    grows by the same angle, so its end stays under the marker. */}
+                <circle className="dial-progress" r="50" pathLength="360" style={{ strokeDasharray: `${pos * step} 360` }} />
+              </svg>
               {stages.map((s, i) => (
                 <a href="#process" key={i} tabIndex={-1} draggable={false} aria-label={s.name} aria-current={i === active ? 'step' : undefined}
                   onClick={(e) => { e.preventDefault(); if (!justDragged.current) jump(i) }}
-                  className={'node ' + state(i)} style={{ '--a': `${i * step}deg` }}>
-                  <span className="pill"><span className="icon"><HeskoMark size={20} /></span><span className="pill-text">{s.name}</span></span>
+                  className={'node ' + state(i)} style={{ '--a': `${i * step}deg`, '--far': Math.min(4, Math.abs(i - pos)) }}>
+                  <span className="dot" />
+                  <span className="label"><span className="label-no">{num(i + 1)}</span>{s.name}</span>
                 </a>
               ))}
             </div>
+            <span className="marker" aria-hidden="true"><span key={active} className="marker-pulse" /><HeskoMark size={22} /></span>
+            <div key={active} className="connector" />
             <div className="wheel-controls" onPointerDown={(e) => e.stopPropagation()}>
               <button type="button" aria-label={t('life.prev')} disabled={active === 0} onClick={() => go(active - 1)}><Chevron up /></button>
+              <span className="wheel-count"><b>{num(active + 1)}</b><i />{num(count)}</span>
               <button type="button" aria-label={t('life.next')} disabled={active === count - 1} onClick={() => go(active + 1)}><Chevron /></button>
-              <span className="wheel-count">{num(active + 1)} / {num(count)}</span>
             </div>
-            <p className={'wheel-hint' + (touched ? ' is-hidden' : '')} aria-hidden="true">{t('life.hint')}</p>
+            <p className={'wheel-hint' + (touched ? ' is-hidden' : '')} aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11.6 5.2A5 5 0 1 0 12 8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /><path d="M12.2 2.4v3h-3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              {t('life.hint')}
+            </p>
           </div>
           <div className="copy">
             {stages.map((s, i) => (
               <React.Fragment key={i}>
                 <article ref={(e) => (panels.current[i] = e)} className={'panel ' + state(i)}
                   onClick={(e) => { if (innerWidth < 992 && !e.target.closest('a')) jump(i) }}>
-                  <span className="step-no">{num(i + 1)} / {num(count)}</span>
+                  <span className="step-no"><span><b>{num(i + 1)}</b> / {num(count)}</span><i />{phases[phaseOf(i)]}</span>
                   <h3>{s.name}</h3>
                   <p className="lead">{s.lead}</p>
                   <ul className="features">

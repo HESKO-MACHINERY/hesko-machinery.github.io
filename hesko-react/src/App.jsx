@@ -10,6 +10,8 @@ import './sections/deal-lifecycle/style.css'
 import WhatWeTrade from './sections/what-we-trade/App.jsx'
 import './sections/what-we-trade/style.css'
 import './sections/tree/style.css'
+import DealOverview from './sections/deal-overview/App.jsx'
+import './sections/deal-overview/style.css'
 import Services from './sections/services/App.jsx'
 import './sections/services/style.css'
 import Contact from './sections/contact/App.jsx'
@@ -31,7 +33,8 @@ const CONTENT = {
   ],
   services: [<div className={HERO} key="hero"><PageHero /></div>, <div className="services-root" id="services" key="s"><Services /></div>, cta],
   products: [<div className={HERO} key="hero"><PageHero /></div>, <div className="what-we-trade-root" id="products" key="p"><WhatWeTrade /></div>, cta],
-  process: [<div className={HERO} key="hero"><PageHero /></div>, <div className="deal-lifecycle-root" id="process" key="l"><DealLifecycle /></div>, cta],
+  process: [<div className={HERO} key="hero"><PageHero /></div>, <div className="deal-lifecycle-root" id="process" key="l"><DealLifecycle /></div>,
+    <div className="deal-overview-root" key="o"><DealOverview /></div>, cta],
   contact: [<div className={HERO} key="hero"><PageHero /></div>, <div className="contact-root" key="c"><Contact /></div>],
 }
 
