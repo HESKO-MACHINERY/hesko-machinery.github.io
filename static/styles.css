@@ -193,7 +193,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .overview__card > p { color: var(--ink-2); font-size: 16px; max-width: 46ch; }
 .overview__item--big .overview__card > p { color: #b7c0c8; }
 .overview__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.overview__chips li { padding: 6px 10px; border: 1px solid rgba(255,255,255,.18); font: 500 12px/1.2 var(--mono); letter-spacing: .04em; color: var(--on-navy); }
+.overview__chips li { padding: 8px 12px; border: 1px solid rgba(255,255,255,.18); font: 500 12px/1.2 var(--mono); letter-spacing: .04em; color: var(--on-navy); }
 .overview__open { margin-top: auto; padding-top: 8px; display: inline-flex; gap: 8px; font: 600 15px/1 var(--body); color: var(--accent-dk); }
 .overview__item--big .overview__open { color: var(--accent); }
 .overview__open span[aria-hidden] { transition: transform .25s var(--ease); }
