@@ -2,7 +2,7 @@
 
 Website of HESKO MACHİNERY SANAYİ OTOMOTİV TİCARET A.Ş., an import, export and general trading company in Bakırköy, İstanbul. English and Turkish.
 
-Preview: https://hesko-machinery.github.io/
+Site: https://hesko-machinery.com/ (served by GitHub Pages from the `gh-pages` branch; the domain is registered at Hostinger)
 
 ## What is in this repository
 
@@ -20,7 +20,7 @@ The request forms send through email if one is set, otherwise through WhatsApp (
 
 ## Languages and search engines
 
-Each language has its own addresses, so search engines index both: `services.html` is English, `tr/services.html` is Turkish. The HTML pages, `sitemap.xml` and `robots.txt` are written by `hesko-react/scripts/pages.mjs`, which also holds each page's title and description. Edit them there, not in the HTML files. If the site moves to its own domain, change `SITE` in that script.
+Each language has its own addresses, so search engines index both: `services.html` is English, `tr/services.html` is Turkish. The HTML pages, `sitemap.xml`, `robots.txt` and the `CNAME` file are written by `hesko-react/scripts/pages.mjs`, which also holds each page's title and description. Edit them there, not in the HTML files. The site's address is `SITE` in that script.
 
 ## Run the React site
 

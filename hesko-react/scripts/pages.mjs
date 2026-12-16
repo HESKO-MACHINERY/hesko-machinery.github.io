@@ -1,13 +1,14 @@
-/* Writes the site's HTML pages, sitemap.xml and robots.txt. Run by `npm run build` (and `npm run pages`).
+/* Writes the site's HTML pages, sitemap.xml, robots.txt and CNAME. Run by `npm run build` (and `npm run pages`).
    Each language has its own address, so search engines can index both:
-     English  https://hesko-machinery.github.io/services.html
-     Turkish  https://hesko-machinery.github.io/tr/services.html
+     English  https://hesko-machinery.com/services.html
+     Turkish  https://hesko-machinery.com/tr/services.html
    The pages are linked to each other with hreflang. Titles and descriptions are written into the HTML,
-   so they are there before any script runs. If the site moves to its own domain, change SITE. */
+   so they are there before any script runs. SITE is the site's address: GitHub Pages serves it on the
+   domain named in the CNAME file written below. */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 
-const SITE = 'https://hesko-machinery.github.io/'
+const SITE = 'https://hesko-machinery.com/'
 const ROOT = resolve(import.meta.dirname, '..')
 const UPDATED = new Date().toISOString().slice(0, 10)
 
@@ -127,7 +128,9 @@ ${alternates(p.file)}
 </urlset>
 `)
 write('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`)
+// GitHub Pages reads the custom domain from this file at the root of the published site.
+write('public/CNAME', new URL(SITE).hostname + '\n')
 
 /* The list of HTML entry points for vite.config.js. */
 export const ENTRIES = PAGES.flatMap((p) => Object.keys(LANGS).map((lang) => LANGS[lang].dir + p.file))
-console.log(`pages: ${ENTRIES.length} HTML files, sitemap.xml and robots.txt written`)
+console.log(`pages: ${ENTRIES.length} HTML files, sitemap.xml, robots.txt and CNAME written`)
